@@ -1,0 +1,138 @@
+:root {
+  /* Font Families */
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Plus Jakarta Sans', var(--sans);
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Light Mode Colors */
+  --text: #4a4552;
+  --text-h: #0f0d13;
+  --bg: #faf9f6;
+  --border: #e2e0e8;
+  --code-bg: #f1f0e8;
+  --accent: #8b2cf5;
+  --accent-bg: rgba(139, 44, 245, 0.08);
+  --accent-border: rgba(139, 44, 245, 0.3);
+  --social-bg: rgba(241, 240, 232, 0.6);
+  --shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.03), 
+    0 10px 15px -3px rgba(15, 13, 19, 0.05);
+
+  /* Global Settings */
+  font: 18px/160% var(--sans);
+  letter-spacing: -0.01em;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Overrides */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #a1a1aa;
+    --text-h: #f4f4f5;
+    --bg: #0b0c10;
+    --border: #1f2029;
+    --code-bg: #181920;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.12);
+    --accent-border: rgba(192, 132, 252, 0.4);
+    --social-bg: rgba(24, 25, 32, 0.6);
+    --shadow: 
+      0 4px 6px -1px rgba(0, 0, 0, 0.2), 
+      0 20px 25px -5px rgba(0, 0, 0, 0.4);
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(1.8);
+  }
+}
+
+/* Reset Base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+}
+
+/* Layout Wrapper */
+#root {
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100dvh;
+}
+
+body {
+  background: #f5f6fa;
+}
+
+p {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 165%;
+}
+
+/* Code & Counter Styling */
+code, .counter {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  border-radius: 6px;
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+code {
+  display: inline-block;
+  padding: 3px 8px;
+  background: var(--code-bg);
+  font-weight: 500;
+}
+
+/* Efek Hover Keren buat Tag Code */
+code:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+  transform: translateY(-1px);
+}
+
+.counter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Responsive Breakpoints (Mobile Friendly) */
+@media (max-width: 1024px) {
+  :root {
+    font-size: 16px;
+  }
+  
+  #root {
+    border-inline: none; /* Hilangkan border samping di HP */
+    padding: 0 16px;
+  }
+
+  h1 {
+    font-size: 2.25rem; /* 36px */
+    margin: 32px 0 16px;
+  }
+
+  h2 {
+    font-size: 1.25rem; /* 20px */
+  }
+}

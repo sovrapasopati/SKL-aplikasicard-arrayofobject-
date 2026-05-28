@@ -1,0 +1,21 @@
+.app-wrapper {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding: 52px 24px 72px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.app-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.5px;
+  margin: 0;
+  background: none !important;
+  -webkit-text-fill-color: #111827 !important;
+}
